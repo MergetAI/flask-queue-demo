@@ -132,6 +132,10 @@ class FlaskClient(Client):
             "HTTP_USER_AGENT": f"Werkzeug/{_get_werkzeug_version()}",
         }
 
+    def post_json(self, path: str, payload: t.Any, **kwargs: t.Any) -> TestResponse:
+        """Send a JSON body to a POST endpoint."""
+        return self.post(path, json=payload, **kwargs)
+
     @contextmanager
     def session_transaction(
         self, *args: t.Any, **kwargs: t.Any
