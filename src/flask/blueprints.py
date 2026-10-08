@@ -101,6 +101,10 @@ class Blueprint(SansioBlueprint):
             t.cast(str, self.static_folder), filename, max_age=max_age
         )
 
+    def add_readonly_rule(self, rule: str, view_func: t.Callable[..., t.Any]) -> None:
+        """Register a GET endpoint that follows the app's OPTIONS policy."""
+        self.add_url_rule(rule, view_func=view_func, methods=["GET"])
+
     def open_resource(self, resource: str, mode: str = "rb") -> t.IO[t.AnyStr]:
         """Open a resource file relative to :attr:`root_path` for
         reading.
