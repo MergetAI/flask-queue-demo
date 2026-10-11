@@ -1039,10 +1039,11 @@ def shell_command() -> None:
     ),
 )
 @click.option("--all-methods", is_flag=True, help="Show HEAD and OPTIONS methods.")
+@click.option("--method", default=None, help="Only show routes accepting this HTTP method.")
 @with_appcontext
-def routes_command(sort: str, all_methods: bool) -> None:
+def routes_command(sort: str, all_methods: bool, method: str | None) -> None:
     """Show all registered routes with endpoints and methods."""
-    rules = list(current_app.url_map.iter_rules())
+    rules = [r for r in current_app.url_map.iter_rules() if method is None or method.upper() in (r.methods or set())]
 
     if not rules:
         click.echo("No routes were registered.")
