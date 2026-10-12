@@ -218,6 +218,11 @@ class Config(dict):  # type: ignore[type-arg]
         self.from_object(d)
         return True
 
+    def from_json_resource(self, app: t.Any, resource: str) -> bool:
+        """Load uppercase options from a JSON document under the application's root."""
+        with app.open_resource(resource) as stream:
+            return self.from_mapping(app.json.load(stream))
+
     def from_object(self, obj: object | str) -> None:
         """Updates the values from the given object.  An object can be of one
         of the following two types:
