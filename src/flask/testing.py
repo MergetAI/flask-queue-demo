@@ -246,6 +246,14 @@ class FlaskClient(Client):
 
         return response
 
+    def get_json(self, path: str, **kwargs: t.Any) -> TestResponse:
+        """GET a resource while requesting a JSON representation."""
+        from werkzeug.datastructures import Headers
+
+        headers = Headers(kwargs.pop("headers", None))
+        headers.setdefault("Accept", "application/json")
+        return self.get(path, headers=headers, **kwargs)
+
     def __enter__(self) -> FlaskClient:
         if self.preserve_context:
             raise RuntimeError("Cannot nest client invocations")
