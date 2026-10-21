@@ -39,6 +39,7 @@ community-maintained extensions to add even more functionality.
    tutorial/index
    templating
    testing
+   queue-example-converter
    errorhandling
    debugging
    logging
