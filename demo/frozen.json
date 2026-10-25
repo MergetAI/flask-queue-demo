@@ -1,0 +1,208 @@
+{
+  "upstream": "pallets/flask",
+  "upstream_commit": "c12a5d874c5a014495eb2db8a73f40037bc813ac",
+  "pr_base": "f0270844f048bc558b578a58c6802e2d677cc889",
+  "target": "22efd1557af1f99c4f30d7431dfbfa937e1b69d9",
+  "pull_requests": [
+    {
+      "id": 1,
+      "branch": "work/01-dotenv-explicit-override",
+      "title": "Allow an explicit dotenv file to replace existing values",
+      "area": "CLI and dotenv",
+      "intent": "Preserve existing environment variables by default and offer an opt-in override for an explicit file.",
+      "test": "tests/test_queue_01.py",
+      "provenance": "Original demonstration patch. Inspired by the subject of https://github.com/pallets/flask/pull/5628, independently implemented for Flask 3.0.3.",
+      "head": "c85d348f0900452a5ad2e3d03cbcf6436dd66f00"
+    },
+    {
+      "id": 2,
+      "branch": "work/02-automatic-options-policy",
+      "title": "Make automatic OPTIONS configurable across the app",
+      "area": "Routing and OPTIONS",
+      "intent": "Allow apps to opt out of framework-provided OPTIONS responses while preserving the default.",
+      "test": "tests/test_queue_02.py",
+      "provenance": "Original demonstration patch. Inspired by the subject of https://github.com/pallets/flask/pull/5496, independently implemented for Flask 3.0.3.",
+      "head": "a926b3cc8d329b529f5a15d0efbd87ba1abec9dd"
+    },
+    {
+      "id": 3,
+      "branch": "work/03-app-resource-encoding",
+      "title": "Let app resources specify a text encoding",
+      "area": "App and blueprint resources",
+      "intent": "Read non-UTF-8 app resources in text mode without reopening the path outside Flask.",
+      "test": "tests/test_queue_03.py",
+      "provenance": "Original demonstration patch. Inspired by the subject of https://github.com/pallets/flask/pull/5504, independently implemented for Flask 3.0.3.",
+      "head": "65e3657a43743aab96aa37341438f81e4248698a"
+    },
+    {
+      "id": 4,
+      "branch": "work/04-test-client-json",
+      "title": "Add a JSON POST shortcut to the test client",
+      "area": "Test client",
+      "intent": "Exercise the same JSON request machinery as post(..., json=...) through a shorter method.",
+      "test": "tests/test_queue_04.py",
+      "provenance": "Original demonstration patch.",
+      "head": "c401ea9a4808867a3b4f45b4991616641f0d0f67"
+    },
+    {
+      "id": 5,
+      "branch": "work/05-dotenv-filenames",
+      "title": "Allow callers to choose default dotenv filenames",
+      "area": "CLI and dotenv",
+      "intent": "Let test and deployment tooling select and order the default dotenv files it discovers.",
+      "test": "tests/test_queue_05.py",
+      "provenance": "Original demonstration patch.",
+      "head": "8efb99096b4cda1f4d11c028ca1261b364cc7764"
+    },
+    {
+      "id": 6,
+      "branch": "work/06-routes-filter-endpoint",
+      "title": "Filter the routes command by endpoint prefix",
+      "area": "CLI and dotenv",
+      "intent": "Limit a routes listing to one blueprint or endpoint namespace.",
+      "test": "tests/test_queue_06.py",
+      "provenance": "Original demonstration patch.",
+      "head": "5d8db9fd708c060df6e9208f043a378a3130967d"
+    },
+    {
+      "id": 7,
+      "branch": "work/07-blueprint-options-control",
+      "title": "Provide a blueprint-level OPTIONS registration helper",
+      "area": "Routing and OPTIONS",
+      "intent": "Register blueprint GET endpoints with the application’s automatic OPTIONS behavior through add_url_rule.",
+      "test": "tests/test_queue_07.py",
+      "provenance": "Original demonstration patch.",
+      "head": "e41cd862580a1dfc7e2513c5ece6cad5a770cc25"
+    },
+    {
+      "id": 8,
+      "branch": "work/08-client-default-environ",
+      "title": "Accept default WSGI environment values when creating a test client",
+      "area": "Test client",
+      "intent": "Allow reusable request defaults without assigning client.environ_base after creation.",
+      "test": "tests/test_queue_08.py",
+      "provenance": "Original demonstration patch.",
+      "head": "21f9c9dde2d4eb224855c2a8cfb38ccc7d174bda"
+    },
+    {
+      "id": 9,
+      "branch": "work/09-blueprint-resource-encoding",
+      "title": "Support text encoding on blueprint resources",
+      "area": "App and blueprint resources",
+      "intent": "Let a blueprint read a localized text resource through its own root path.",
+      "test": "tests/test_queue_09.py",
+      "provenance": "Original demonstration patch. Inspired by the subject of https://github.com/pallets/flask/pull/5504, independently implemented for Flask 3.0.3.",
+      "head": "c07546dc55164538124f0746353b35745312772c"
+    },
+    {
+      "id": 10,
+      "branch": "work/10-routes-filter-method",
+      "title": "Filter the routes command by HTTP method",
+      "area": "CLI and dotenv",
+      "intent": "Show only routes accepting the requested HTTP method in the CLI listing.",
+      "test": "tests/test_queue_10.py",
+      "provenance": "Original demonstration patch.",
+      "head": "78d40440dbdf62363c0ccdab7a74ac1d77220954"
+    },
+    {
+      "id": 11,
+      "branch": "work/11-read-json-resource",
+      "title": "Load JSON config through the application resource API",
+      "area": "App and blueprint resources",
+      "intent": "Give the configuration object a cross-file caller of app.open_resource and honor the app’s JSON provider.",
+      "test": "tests/test_queue_11.py",
+      "provenance": "Original demonstration patch.",
+      "head": "440887d92c2824e6103a1a3aa31a18e49243661b"
+    },
+    {
+      "id": 12,
+      "branch": "work/12-instance-resource-encoding",
+      "title": "Support encodings when writing instance resources",
+      "area": "App and blueprint resources",
+      "intent": "Persist localized instance files in a specified encoding without bypassing instance_path.",
+      "test": "tests/test_queue_12.py",
+      "provenance": "Original demonstration patch. Inspired by the subject of https://github.com/pallets/flask/pull/5504, independently implemented for Flask 3.0.3.",
+      "head": "9472c189e0a0e8a68352592c00e54f64c2defe02"
+    },
+    {
+      "id": 13,
+      "branch": "work/13-client-json-accept",
+      "title": "Let test clients request JSON responses explicitly",
+      "area": "Test client",
+      "intent": "Offer a GET helper that negotiates a JSON response and retains other request headers.",
+      "test": "tests/test_queue_13.py",
+      "provenance": "Original demonstration patch.",
+      "head": "ac493e1f0e502c8ef5b2de533e35590f10d6bbef"
+    },
+    {
+      "id": 14,
+      "branch": "work/14-skip-dotenv-whitespace",
+      "title": "Tolerate whitespace around FLASK_SKIP_DOTENV values",
+      "area": "CLI and dotenv",
+      "intent": "Recognize a quoted false flag with surrounding whitespace in shell configuration.",
+      "test": "tests/test_queue_14.py",
+      "provenance": "Original demonstration patch.",
+      "head": "a0d3d5814030b4a9d96db7c74dc26e56bac08c7a"
+    },
+    {
+      "id": 15,
+      "branch": "work/15-sorted-template-list",
+      "title": "Return template names in a stable order",
+      "area": "Typing and developer experience",
+      "intent": "Make template enumeration deterministic for tooling and test diagnostics.",
+      "test": "tests/test_queue_15.py",
+      "provenance": "Original demonstration patch.",
+      "head": "bfc214a71374d4eaf328a33a77c5b1bebfa6ca8b"
+    },
+    {
+      "id": 16,
+      "branch": "work/16-route-method-validation",
+      "title": "Explain which route method is not a string",
+      "area": "Routing and OPTIONS",
+      "intent": "Raise a focused registration error for an invalid item in an iterable of methods.",
+      "test": "tests/test_queue_16.py",
+      "provenance": "Original demonstration patch.",
+      "head": "dc7fad8e6a9f25de911dab1b4132fde51486c916"
+    },
+    {
+      "id": 17,
+      "branch": "work/17-cli-factory-build-app",
+      "title": "Discover build_app as a named CLI application factory",
+      "area": "CLI and dotenv",
+      "intent": "Recognize build_app as a conventional factory after create_app and make_app.",
+      "test": "tests/test_queue_17.py",
+      "provenance": "Original demonstration patch.",
+      "head": "c47e2b526c2a1ac2fb2220ca7892fbc0e76f3ef3"
+    },
+    {
+      "id": 18,
+      "branch": "work/18-typed-cli-result",
+      "title": "Expose the Click result type from the Flask CLI test runner",
+      "area": "Typing and developer experience",
+      "intent": "Make the test runner return type usable by editor tooling and introspection.",
+      "test": "tests/test_queue_18.py",
+      "provenance": "Original demonstration patch. Inspired by the subject of https://github.com/pallets/flask/pull/5645, independently implemented for Flask 3.0.3.",
+      "head": "93083bd79142ad33683be3f7e746e4ade5dfbb9e"
+    },
+    {
+      "id": 19,
+      "branch": "work/19-client-request-id",
+      "title": "Add an example of testing a request-ID header",
+      "area": "Test client",
+      "intent": "Document a complete request-header round-trip and exercise it with Flask’s existing test client.",
+      "test": "tests/test_queue_19.py",
+      "provenance": "Original demonstration patch.",
+      "head": "1a7d3eb4845aa8828c52e871c2986cd97b39aa6a"
+    },
+    {
+      "id": 20,
+      "branch": "work/20-custom-converter-guide",
+      "title": "Document testing a custom URL converter",
+      "area": "Typing and developer experience",
+      "intent": "Show a developer how to register a converter and assert the converted Python value in a request.",
+      "test": "tests/test_queue_20.py",
+      "provenance": "Original demonstration patch.",
+      "head": "57b71cb42d35fd26b34259fb9a5691879458b290"
+    }
+  ]
+}
