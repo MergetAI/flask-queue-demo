@@ -346,7 +346,7 @@ class Flask(App):
 
         return open(os.path.join(self.root_path, resource), mode, newline=newline)
 
-    def open_instance_resource(self, resource: str, mode: str = "rb") -> t.IO[t.AnyStr]:
+    def open_instance_resource(self, resource: str, mode: str = "rb", *, encoding: str | None = None) -> t.IO[t.AnyStr]:
         """Opens a resource from the application's instance folder
         (:attr:`instance_path`).  Otherwise works like
         :meth:`open_resource`.  Instance resources can also be opened for
@@ -356,7 +356,7 @@ class Flask(App):
                          subfolders use forward slashes as separator.
         :param mode: resource file opening mode, default is 'rb'.
         """
-        return open(os.path.join(self.instance_path, resource), mode)
+        return open(os.path.join(self.instance_path, resource), mode, encoding=encoding)
 
     def create_jinja_environment(self) -> Environment:
         """Create the Jinja environment based on :attr:`jinja_options`
