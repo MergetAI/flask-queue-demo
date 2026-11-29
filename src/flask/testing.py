@@ -123,6 +123,7 @@ class FlaskClient(Client):
     application: Flask
 
     def __init__(self, *args: t.Any, **kwargs: t.Any) -> None:
+        defaults = kwargs.pop("environ_defaults", {})
         super().__init__(*args, **kwargs)
         self.preserve_context = False
         self._new_contexts: list[t.ContextManager[t.Any]] = []
@@ -130,6 +131,7 @@ class FlaskClient(Client):
         self.environ_base = {
             "REMOTE_ADDR": "127.0.0.1",
             "HTTP_USER_AGENT": f"Werkzeug/{_get_werkzeug_version()}",
+            **defaults,
         }
 
     @contextmanager
