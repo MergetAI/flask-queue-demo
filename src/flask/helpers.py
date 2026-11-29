@@ -44,7 +44,7 @@ def get_load_dotenv(default: bool = True) -> bool:
     if not val:
         return default
 
-    return val.lower() in ("0", "false", "no")
+    return val.strip().lower() in ("0", "false", "no")
 
 
 def stream_with_context(
