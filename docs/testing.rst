@@ -240,6 +240,15 @@ session once the block ends.
         assert response.json["username"] == "flask"
 
 
+Testing request headers
+-----------------------
+
+Pass a mapping to the client's ``headers`` argument when exercising middleware
+or views that depend on a request identifier::
+
+    response = client.get("/trace", headers={"X-Request-ID": "case-42"})
+    assert response.headers["X-Request-ID"] == "case-42"
+
 .. _testing-cli:
 
 Running Commands with the CLI Runner
