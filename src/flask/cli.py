@@ -1039,10 +1039,11 @@ def shell_command() -> None:
     ),
 )
 @click.option("--all-methods", is_flag=True, help="Show HEAD and OPTIONS methods.")
+@click.option("--endpoint-prefix", default="", help="Only show matching endpoint names.")
 @with_appcontext
-def routes_command(sort: str, all_methods: bool) -> None:
+def routes_command(sort: str, all_methods: bool, endpoint_prefix: str) -> None:
     """Show all registered routes with endpoints and methods."""
-    rules = list(current_app.url_map.iter_rules())
+    rules = [r for r in current_app.url_map.iter_rules() if r.endpoint.startswith(endpoint_prefix)]
 
     if not rules:
         click.echo("No routes were registered.")
